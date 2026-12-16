@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optional Falling Petals / Sparkles -->
+  <div id="particles" class="particles hidden" aria-hidden="true"></div>
+
+  <!-- 1. Fullscreen Cover Overlay -->
+  <div id="cover" class="cover">
+    <div id="cover-bg" class="cover-bg"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <p id="cover-eyebrow" class="cover-eyebrow">The Wedding Of</p>
+      <h1 id="cover-names" class="script-title cover-names">Raka &amp; Nadia</h1>
+      <p id="guest-prefix" class="guest-prefix">Kepada Yth :</p>
+      <p id="guest-name" class="guest-name">Tamu Undangan</p>
+      <button id="open-btn" class="btn-cover" type="button">
+        <span class="btn-icon" aria-hidden="true">✉</span>
+        <span id="open-btn-text">Buka Undangan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main hidden">
+    <!-- 2. Hero Fullscreen Slideshow + Frosted Countdown -->
+    <section class="hero">
+      <div id="hero-slides" class="hero-slides" aria-hidden="true"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-center">
+        <p id="hero-eyebrow" class="hero-eyebrow">The Wedding Of</p>
+        <h2 id="hero-names" class="script-title hero-names">Raka &amp; Nadia</h2>
+        <p id="countdown-label" class="countdown-label">Menuju Hari Bahagia :</p>
+      </div>
+      <div class="countdown-bar">
+        <div class="cd-grid" aria-label="Hitung mundur acara">
+          <div class="cd-item"><span id="cd-days">00</span><small>Hari</small></div>
+          <div class="cd-item"><span id="cd-hours">00</span><small>Jam</small></div>
+          <div class="cd-item"><span id="cd-mins">00</span><small>Menit</small></div>
+          <div class="cd-item"><span id="cd-secs">00</span><small>Detik</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Opening Intro + Horizontal Photo Strip -->
+    <section id="sec-intro" class="section bg-white">
+      <div class="container narrow center">
+        <div class="lockup">
+          <span class="lockup-script">Our</span>
+          <span class="lockup-serif">WEDDING</span>
+        </div>
+        <h3 id="intro-greeting" class="intro-greeting"></h3>
+        <p id="intro-text" class="intro-text"></p>
+      </div>
+      <div class="container">
+        <div id="intro-strip" class="intro-strip"></div>
+      </div>
+    </section>
+
+    <!-- 4. Asymmetrical Couple Profiles -->
+    <section id="sec-couple" class="couple-section bg-white">
+      <!-- Groom -->
+      <div class="container narrow profile-row profile-groom">
+        <p class="profile-kicker">THE GROOM</p>
+        <div class="arch-wrap arch-left">
+          <div class="arch-shadow"></div>
+          <div class="arch-photo-box">
+            <img id="groom-photo" alt="Foto Mempelai Pria" />
+            <span id="groom-script" class="arch-script-name"></span>
+          </div>
+        </div>
+        <div class="profile-info align-left">
+          <h3 id="groom-full" class="person-name"></h3>
+          <p id="groom-parents" class="person-parents"></p>
+          <a id="groom-ig-link" class="ig-pill" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span id="groom-ig"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Divider Strip -->
+      <div class="couple-divider">
+        <span id="divider-names" class="script-title divider-script">Raka &amp; Nadia</span>
+      </div>
+
+      <!-- Bride -->
+      <div class="container narrow profile-row profile-bride">
+        <p class="profile-kicker">THE BRIDE</p>
+        <div class="arch-wrap arch-right">
+          <div class="arch-shadow"></div>
+          <div class="arch-photo-box">
+            <img id="bride-photo" alt="Foto Mempelai Wanita" />
+            <span id="bride-script" class="arch-script-name"></span>
+          </div>
+        </div>
+        <div class="profile-info align-right">
+          <h3 id="bride-full" class="person-name"></h3>
+          <p id="bride-parents" class="person-parents"></p>
+          <a id="bride-ig-link" class="ig-pill" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span id="bride-ig"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Events (SAVE The Date - Symmetrical Inverted Arch Cards) -->
+    <section id="sec-events" class="section bg-sand">
+      <div class="container narrow">
+        <div class="lockup center">
+          <span class="lockup-serif">SAVE</span>
+          <span class="lockup-script">The Date</span>
+        </div>
+
+        <div class="event-stack">
+          <!-- Akad: Top-Arch Card + Bottom Taupe Strip -->
+          <article class="event-block">
+            <div class="event-card arch-top">
+              <div class="rings-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 36" width="46" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="24" cy="18" r="12" />
+                  <circle cx="40" cy="18" r="12" />
+                </svg>
+              </div>
+              <div class="lockup small">
+                <span id="akad-prefix" class="lockup-serif">AKAD</span>
+                <span id="akad-script" class="lockup-script">Nikah</span>
+              </div>
+              <div class="ruled-date">
+                <span class="ruled-line"></span>
+                <div class="date-col">
+                  <small id="akad-day-name"></small>
+                  <strong id="akad-day-num"></strong>
+                  <small id="akad-month-year"></small>
+                </div>
+                <span class="ruled-line"></span>
+              </div>
+              <p id="akad-time" class="event-time"></p>
+              <p id="akad-venue" class="event-venue"></p>
+              <p id="akad-address" class="event-address"></p>
+              <a id="akad-map" class="btn-taupe" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>Google Maps</span>
+              </a>
+            </div>
+            <div class="event-strip bottom-strip">
+              <span id="akad-strip-label" class="script-strip-text">Akad Nikah</span>
+            </div>
+          </article>
+
+          <!-- Resepsi: Top Taupe Strip + Bottom-Arch Card -->
+          <article class="event-block">
+            <div class="event-strip top-strip">
+              <span id="resepsi-strip-label" class="script-strip-text">Resepsi Nikah</span>
+            </div>
+            <div class="event-card arch-bottom">
+              <div class="rings-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 36" width="46" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="24" cy="18" r="12" />
+                  <circle cx="40" cy="18" r="12" />
+                </svg>
+              </div>
+              <div class="lockup small">
+                <span id="resepsi-prefix" class="lockup-serif">Resepsi</span>
+                <span id="resepsi-script" class="lockup-script">Nikah</span>
+              </div>
+              <div class="ruled-date">
+                <span class="ruled-line"></span>
+                <div class="date-col">
+                  <small id="resepsi-day-name"></small>
+                  <strong id="resepsi-day-num"></strong>
+                  <small id="resepsi-month-year"></small>
+                </div>
+                <span class="ruled-line"></span>
+              </div>
+              <p id="resepsi-time" class="event-time"></p>
+              <p id="resepsi-venue" class="event-venue"></p>
+              <p id="resepsi-address" class="event-address"></p>
+              <a id="resepsi-map" class="btn-taupe" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>Google Maps</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Moment Gallery + 2 Carousels + Video -->
+    <section id="sec-gallery" class="section bg-white">
+      <div class="container narrow">
+        <div class="lockup center">
+          <span class="lockup-serif">MOMENT</span>
+          <span class="lockup-script">Gallery</span>
+        </div>
+
+        <div class="gallery-stack">
+          <!-- Carousel 1: Landscape Slideshow -->
+          <div class="gallery-mat">
+            <div class="carousel-stage landscape">
+              <button id="car1-prev" class="car-arrow prev" type="button" aria-label="Foto sebelumnya">‹</button>
+              <img id="car1-main-img" alt="Galeri Landscape" />
+              <button id="car1-next" class="car-arrow next" type="button" aria-label="Foto berikutnya">›</button>
+            </div>
+            <div id="car1-dots" class="car-dots"></div>
+          </div>
+
+          <!-- Carousel 2: Square Photo + Thumbnail Strip -->
+          <div class="gallery-mat">
+            <div class="carousel-stage square">
+              <button id="car-prev" class="car-arrow prev" type="button" aria-label="Foto sebelumnya">‹</button>
+              <img id="car-main-img" alt="Galeri Prewedding" />
+              <button id="car-next" class="car-arrow next" type="button" aria-label="Foto berikutnya">›</button>
+              <span id="car-caption" class="car-caption"></span>
+            </div>
+            <div id="car-thumbs" class="car-thumbs"></div>
+          </div>
+        </div>
+
+        <p id="gallery-quote" class="gallery-quote"></p>
+
+        <div id="video-wrap" class="video-wrap hidden">
+          <iframe id="youtube-frame" title="Video Prewedding" allowfullscreen loading="lazy"></iframe>
+          <div id="video-placeholder" class="video-placeholder hidden">
+            <span class="video-play-icon" aria-hidden="true">▶</span>
+            <p id="video-title" class="video-title">PREWEDDING VIDEO</p>
+            <small>Tambahkan link YouTube embed di config.js</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Wedding Gift -->
+    <section id="sec-gift" class="section bg-white">
+      <div class="container narrow">
+        <div class="lockup center">
+          <span class="lockup-serif">WEDDING</span>
+          <span class="lockup-script">Gift</span>
+        </div>
+        <p id="gift-intro" class="section-desc"></p>
+        <div id="gift-list" class="gift-stack"></div>
+      </div>
+    </section>
+
+    <!-- 8. RSVP & Ucapan -->
+    <section id="sec-rsvp" class="section bg-taupe">
+      <div class="container narrow">
+        <div class="lockup center rsvp-lockup">
+          <span class="lockup-serif dark">RSVP</span>
+          <span class="lockup-script light">Ucapan</span>
+        </div>
+
+        <div class="rsvp-panel">
+          <p id="rsvp-total" class="rsvp-total">0 Ucapan</p>
+          <div class="rsvp-stats">
+            <div class="stat-box">
+              <strong id="stat-hadir">0</strong>
+              <span>Hadir</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-tidak">0</strong>
+              <span>Tidak Hadir</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-ragu">0</strong>
+              <span>Masih Ragu</span>
+            </div>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <input type="text" id="rsvp-name" required placeholder="Nama Anda" />
+            <div class="textarea-wrap">
+              <textarea id="rsvp-message" rows="3" maxlength="500" required placeholder="Tulis ucapan & doa terbaik..."></textarea>
+              <small id="char-count" class="char-count">0 / 500</small>
+            </div>
+            <select id="rsvp-status">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+            </select>
+            <button type="submit" class="btn-taupe full">Kirim</button>
+          </form>
+
+          <div id="wishes-list" class="wishes-list"></div>
+          <div id="wishes-pagination" class="wishes-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Closing Photo + Footer -->
+    <section id="sec-closing" class="closing-section">
+      <div id="closing-bg" class="closing-bg"></div>
+      <div class="closing-fade-top"></div>
+      <div class="closing-fade-bottom"></div>
+      <div class="closing-content">
+        <h3 id="closing-title" class="closing-serif">Terimakasih</h3>
+        <p id="closing-subtitle" class="script-title closing-script">Kami Yang Berbahagia</p>
+        <p id="closing-family" class="closing-family">Kedua Mempelai &amp; Keluarga Besar</p>
+      </div>
+    </section>
+
+    <footer class="footer bg-white">
+      <div class="footer-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 36" width="38" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M24 31 C24 31 8 21 8 11.5 A6.5 6.5 0 0 1 20 8 L24 13 L28 8 A6.5 6.5 0 0 1 40 11.5 C40 21 24 31 24 31 Z"/>
+          <polygon points="24,6 29,12 24,18 19,12" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <p id="brand-credit" class="brand-credit"></p>
+      <div class="footer-socials">
+        <a id="footer-wa" class="social-circle" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        </a>
+        <a id="footer-ig" class="social-circle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Spinning Disc Music Button -->
+  <button id="music-toggle" class="music-disc hidden" type="button" aria-label="Putar atau jeda musik">
+    <span class="disc-inner">♫</span>
+  </button>
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Tutup">✕</button>
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Sebelumnya">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" alt="Foto Galeri" />
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Berikutnya">›</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

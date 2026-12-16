@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Magazine Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="cover" class="cover">
+    <img id="cover-img" class="cover-photo" alt="Wedding Cover" />
+    <div class="cover-right">
+      <span class="kicker">The Wedding Of</span>
+      <h1 id="cover-names" class="serif cover-title"></h1>
+      <p id="cover-date" class="cover-date"></p>
+      <div class="guest-block">
+        <small>Invited Guest</small>
+        <strong id="guest-name">Tamu Undangan</strong>
+      </div>
+      <div><button id="open-btn" class="btn-black" type="button">Open Invitation</button></div>
+    </div>
+  </div>
+
+  <main id="main" class="hidden">
+    <section class="hero">
+      <div class="wrap">
+        <span class="kicker">Save The Date</span>
+        <h2 id="hero-names" class="serif"></h2>
+        <p id="hero-date" style="color:var(--muted);letter-spacing:0.14em;font-size:13px;"></p>
+        <div class="cd-bar">
+          <div><span id="cd-d">00</span><small>Days</small></div>
+          <div><span id="cd-h">00</span><small>Hours</small></div>
+          <div><span id="cd-m">00</span><small>Mins</small></div>
+          <div><span id="cd-s">00</span><small>Secs</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="sec-label">01 / The Couple</span>
+        <div class="couple-split">
+          <article class="person">
+            <img id="groom-img" alt="Groom" />
+            <h3 id="groom-full"></h3>
+            <p id="groom-parents"></p>
+            <p id="groom-ig" style="margin-top:6px;font-weight:600;"></p>
+          </article>
+          <article class="person">
+            <img id="bride-img" alt="Bride" />
+            <h3 id="bride-full"></h3>
+            <p id="bride-parents"></p>
+            <p id="bride-ig" style="margin-top:6px;font-weight:600;"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="sec-label">02 / Schedule</span>
+        <div class="sched-row">
+          <div><h3>Akad Nikah</h3><p id="akad-time"></p></div>
+          <div><strong id="akad-venue"></strong><p id="akad-addr"></p></div>
+          <a id="akad-map" class="btn-black" target="_blank" rel="noopener noreferrer">Maps ↗</a>
+        </div>
+        <div class="sched-row">
+          <div><h3>Reception</h3><p id="resepsi-time"></p></div>
+          <div><strong id="resepsi-venue"></strong><p id="resepsi-addr"></p></div>
+          <a id="resepsi-map" class="btn-black" target="_blank" rel="noopener noreferrer">Maps ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="sec-label">03 / Gallery</span>
+        <div id="gal-4" class="gal-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="sec-label">04 / Wedding Gift</span>
+        <div id="gift-2" class="gift-2"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="sec-label">05 / RSVP &amp; Wishes</span>
+        <div class="rsvp-grid">
+          <form id="rsvp-form">
+            <input id="r-name" type="text" required placeholder="Your Name" />
+            <select id="r-status">
+              <option value="Hadir">Will Attend</option>
+              <option value="Masih Ragu">Not Sure Yet</option>
+              <option value="Tidak Hadir">Unable to Attend</option>
+            </select>
+            <textarea id="r-msg" rows="3" required placeholder="Leave a wish..."></textarea>
+            <button class="btn-black" style="width:100%;" type="submit">Send via WhatsApp</button>
+          </form>
+          <div id="wish-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p id="footer-names" class="serif" style="font-size:1.8rem;color:var(--ink);"></p>
+      <p style="margin-top:6px;">Thank you for celebrating with us.</p>
+    </footer>
+  </main>
+
+  <button id="music-btn" class="music-fab hidden" type="button">♫</button>
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const c = window.MODERN_CONFIG;
+      if (!c) return;
+      const pair = `${c.groomShort} & ${c.brideShort}`;
+      document.title = `${pair} — Wedding Invitation`;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const q = new URLSearchParams(location.search).get("to");
+      if (q) { set("guest-name", q); document.getElementById("r-name").value = q; }
+
+      set("cover-names", pair); set("hero-names", pair); set("footer-names", pair);
+      set("cover-date", c.eventDateDisplay); set("hero-date", c.eventDateDisplay);
+      set("groom-full", c.groomFull); set("groom-parents", c.groomParents); set("groom-ig", c.groomIg);
+      set("bride-full", c.brideFull); set("bride-parents", c.brideParents); set("bride-ig", c.brideIg);
+      set("akad-time", c.akadTime); set("akad-venue", c.akadVenue); set("akad-addr", c.akadAddress);
+      set("resepsi-time", c.resepsiTime); set("resepsi-venue", c.resepsiVenue); set("resepsi-addr", c.resepsiAddress);
+      document.getElementById("akad-map").href = c.akadMapUrl;
+      document.getElementById("resepsi-map").href = c.resepsiMapUrl;
+      document.getElementById("cover-img").src = c.photos.cover;
+      document.getElementById("groom-img").src = c.photos.groom;
+      document.getElementById("bride-img").src = c.photos.bride;
+
+      const g4 = document.getElementById("gal-4");
+      c.photos.gallery.forEach((s) => { const i = document.createElement("img"); i.src = s; i.alt = "Gallery"; g4.appendChild(i); });
+
+      const g2 = document.getElementById("gift-2");
+      c.gifts.forEach((g) => {
+        const d = document.createElement("div"); d.className = "gift-card";
+        d.innerHTML = `<div><small>${g.bank}</small><strong>${g.rek}</strong><small>${g.an}</small></div><button type="button" class="btn-copy">Copy</button>`;
+        d.querySelector("button").onclick = () => navigator.clipboard?.writeText(g.rek);
+        g2.appendChild(d);
+      });
+
+      const target = new Date(c.eventDateISO).getTime();
+      setInterval(() => {
+        const d = Math.max(0, target - Date.now());
+        set("cd-d", String(Math.floor(d / 86400000)).padStart(2, "0"));
+        set("cd-h", String(Math.floor((d / 3600000) % 24)).padStart(2, "0"));
+        set("cd-m", String(Math.floor((d / 60000) % 60)).padStart(2, "0"));
+        set("cd-s", String(Math.floor((d / 1000) % 60)).padStart(2, "0"));
+      }, 1000);
+
+      let playing = false, ctx, timer;
+      const playTone = () => {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = [261.63, 329.63, 392, 523.25][Math.floor(Math.random() * 4)];
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.03, ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 1.2);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.25);
+      };
+      const toggleMusic = () => {
+        if (playing) { clearInterval(timer); document.getElementById("bg-audio").pause(); playing = false; }
+        else {
+          if (c.musicSrc) { const a = document.getElementById("bg-audio"); a.src = c.musicSrc; a.play().catch(()=>{}); }
+          else timer = setInterval(playTone, 600);
+          playing = true;
+        }
+      };
+      document.getElementById("music-btn").onclick = toggleMusic;
+      if (new URLSearchParams(location.search).get("preview") === "1") {
+        document.getElementById("cover").classList.add("hidden");
+        document.getElementById("main").classList.remove("hidden");
+      }
+      document.getElementById("open-btn").onclick = () => {
+        document.getElementById("cover").classList.add("out");
+        document.getElementById("main").classList.remove("hidden");
+        document.getElementById("music-btn").classList.remove("hidden");
+        setTimeout(() => document.getElementById("cover").classList.add("hidden"), 600);
+        toggleMusic();
+      };
+
+      document.getElementById("rsvp-form").onsubmit = (e) => {
+        e.preventDefault();
+        const n = document.getElementById("r-name").value.trim(), s = document.getElementById("r-status").value, m = document.getElementById("r-msg").value.trim();
+        const item = document.createElement("div"); item.className = "wish-item";
+        item.innerHTML = `<strong></strong> · <small>${s}</small><p style="color:var(--muted);margin-top:4px;"></p>`;
+        item.querySelector("strong").textContent = n; item.querySelector("p").textContent = m;
+        document.getElementById("wish-list").prepend(item);
+        window.open(`https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(`Halo ${pair}, saya ${n} (${s}): ${m}`)}`, "_blank");
+        e.target.reset();
+      };
+    })();
+  </script>
+</body>
+</html>

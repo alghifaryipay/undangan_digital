@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Generator — Buat config.js Undangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f5f2ed; --surface:#fff; --text:#222; --muted:#6e675e; --accent:#8a7b6a; --border:#e3ddd4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Plus Jakarta Sans",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:28px 16px 64px; }
+    .wrap { max-width:760px; margin:0 auto; }
+    .header { text-align:center; margin-bottom:24px; }
+    .header h1 { font-size:1.6rem; margin-bottom:6px; }
+    .header p { font-size:14px; color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:16px; }
+    .card h2 { font-size:1rem; margin-bottom:14px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; }
+    .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .full { grid-column:1 / -1; }
+    label { display:grid; gap:5px; font-size:12.5px; font-weight:600; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-size:13.5px; background:#faf9f7; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+    .btn { border:none; border-radius:10px; padding:13px 22px; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; flex:1; }
+    .btn-outline { background:#fff; color:var(--text); border:1px solid var(--border); }
+    .note { font-size:12.5px; color:var(--muted); margin-top:12px; background:#f7f4ef; padding:12px; border-radius:10px; }
+    @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>Admin Generator Undangan</h1>
+      <p>Isi data pesanan klien di bawah ini, lalu klik <strong>Download config.js</strong> dan taruh ke folder undangan klien.</p>
+    </header>
+
+    <form id="gen-form">
+      <section class="card">
+        <h2>1. Tema, Mode, &amp; Musik</h2>
+        <div class="grid">
+          <label>
+            Pilihan Tema Warna
+            <select id="themePreset">
+              <option value="warm-taupe">Warm Taupe (Elegant 01)</option>
+              <option value="ivory-sage">Ivory Sage (Botanical)</option>
+              <option value="royal-maroon">Royal Maroon (Mewah)</option>
+              <option value="midnight-gold">Midnight Gold (Premium Gelap)</option>
+              <option value="dusty-rose">Dusty Rose (Floral)</option>
+              <option value="adat-jawa">Adat Jawa (Hitam &amp; Emas)</option>
+              <option value="blue-sky">Blue Sky (Biru Lembut)</option>
+            </select>
+          </label>
+          <label>
+            Gaya Desain Layout
+            <select id="layoutStyle">
+              <option value="editorial">Editorial Arch (Default)</option>
+              <option value="floral">Botanical Floral (Lingkaran &amp; Soft)</option>
+              <option value="adat">Adat Nusantara (Bingkai Emas)</option>
+              <option value="modern">Modern Magazine (Tegas &amp; Kotak)</option>
+            </select>
+          </label>
+          <label>
+            Mode Foto
+            <select id="photoFree">
+              <option value="false">Pakai Foto Pengantin</option>
+              <option value="true">Tanpa Foto (Minimalis)</option>
+            </select>
+          </label>
+          <label>
+            File / Link Lagu MP3 (kosongkan untuk musik bawaan)
+            <input type="text" id="musicSrc" placeholder="assets/lagu.mp3" />
+          </label>
+          <label>
+            Link YouTube Embed (opsional)
+            <input type="text" id="youtubeEmbedUrl" placeholder="https://www.youtube.com/embed/..." />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Data Mempelai</h2>
+        <div class="grid">
+          <label>Nama Panggilan Pria <input type="text" id="groomShort" value="Raka" required /></label>
+          <label>Nama Panggilan Wanita <input type="text" id="brideShort" value="Nadia" required /></label>
+          <label>Nama Lengkap Pria <input type="text" id="groomFull" value="Raka Pratama, S.T." required /></label>
+          <label>Nama Lengkap Wanita <input type="text" id="brideFull" value="Nadia Kusuma, S.Ds." required /></label>
+          <label>Orang Tua Pria <input type="text" id="groomParents" value="Putra pertama dari Bapak Hendra Wijaya &amp; Ibu Sari Dewi" /></label>
+          <label>Orang Tua Wanita <input type="text" id="brideParents" value="Putri kedua dari Bapak Budi Santoso &amp; Ibu Ratna Sari" /></label>
+          <label>Instagram Pria <input type="text" id="groomIg" value="@rakapratama" /></label>
+          <label>Instagram Wanita <input type="text" id="brideIg" value="@nadiakusuma" /></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Waktu &amp; Lokasi Acara</h2>
+        <div class="grid">
+          <label>Tanggal Countdown (YYYY-MM-DDTHH:mm:ss+07:00) <input type="text" id="eventDateISO" value="2027-06-20T09:00:00+07:00" required /></label>
+          <label>Hari (misal: Minggu) <input type="text" id="eventDayName" value="Minggu" required /></label>
+          <label>Tanggal Angka (misal: 20) <input type="text" id="eventDayNumber" value="20" required /></label>
+          <label>Bulan &amp; Tahun (misal: Juni 2027) <input type="text" id="eventMonthYear" value="Juni 2027" required /></label>
+          <label>Jam Akad <input type="text" id="akadTime" value="08:00 WIB - Selesai" /></label>
+          <label>Tempat Akad <input type="text" id="akadVenue" value="Masjid Agung Al-Azhar" /></label>
+          <label class="full">Alamat Akad <input type="text" id="akadAddress" value="Jl. Sisingamangaraja, Kebayoran Baru, Jakarta Selatan" /></label>
+          <label class="full">Link Google Maps Akad <input type="text" id="akadMapUrl" value="https://maps.google.com/?q=Masjid+Agung+Al-Azhar+Jakarta" /></label>
+          <label>Jam Resepsi <input type="text" id="resepsiTime" value="11:00 WIB - Selesai" /></label>
+          <label>Tempat Resepsi <input type="text" id="resepsiVenue" value="Gedung Sasana Kriya" /></label>
+          <label class="full">Alamat Resepsi <input type="text" id="resepsiAddress" value="Jl. Taman Mini Indonesia Indah, Jakarta Timur" /></label>
+          <label class="full">Link Google Maps Resepsi <input type="text" id="resepsiMapUrl" value="https://maps.google.com/?q=Sasana+Kriya+TMII+Jakarta" /></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Foto, Amplop Digital, &amp; WhatsApp</h2>
+        <div class="grid">
+          <label>Foto Sampul &amp; Penutup <input type="text" id="photoCover" value="assets/couple-sunset.jpg" /></label>
+          <label>Foto Mempelai Pria <input type="text" id="photoGroom" value="assets/groom.jpg" /></label>
+          <label>Foto Mempelai Wanita <input type="text" id="photoBride" value="assets/bride.jpg" /></label>
+          <label>Nomor WhatsApp RSVP (62...) <input type="text" id="whatsappNumber" value="6281234567890" /></label>
+          <label>Bank 1 (BCA/Mandiri/BRI/dll) <input type="text" id="bank1" value="Mandiri" /></label>
+          <label>No. Rekening 1 <input type="text" id="rek1" value="1234567890" /></label>
+          <label class="full">Atas Nama Rekening 1 <input type="text" id="an1" value="Nadia Kusuma" /></label>
+          <label>Bank 2 <input type="text" id="bank2" value="BCA" /></label>
+          <label>No. Rekening 2 <input type="text" id="rek2" value="0987654321" /></label>
+          <label class="full">Atas Nama Rekening 2 <input type="text" id="an2" value="Raka Pratama" /></label>
+          <label class="full">Alamat Kirim Kado Fisik <input type="text" id="giftAddress" value="Jl. Kemang Raya No. 12, Jakarta Selatan 12730" /></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Download config.js</button>
+        <button type="button" id="copy-btn" class="btn btn-outline">Copy Kode Config</button>
+      </div>
+      <p class="note">Tip: Setelah mengunduh <code>config.js</code>, salin file tersebut ke dalam folder undangan klien untuk menggantikan file <code>config.js</code> lama.</p>
+    </form>
+  </div>
+
+  <script>
+    const val = (id) => document.getElementById(id).value.trim();
+
+    function buildConfigText() {
+      const photoFree = val("photoFree") === "true";
+      const yt = val("youtubeEmbedUrl");
+      const cfg = {
+        themePreset: val("themePreset"),
+        layoutStyle: val("layoutStyle"),
+        photoFree,
+        enableParticles: true,
+        sections: {
+          intro: true,
+          couple: true,
+          events: true,
+          gallery: !photoFree,
+          video: Boolean(yt),
+          gift: true,
+          rsvp: true,
+          closing: true,
+        },
+        music: {
+          enabled: true,
+          title: "Romantic Instrumental",
+          src: val("musicSrc"),
+          autoPlayOnOpen: true,
+        },
+        photos: {
+          cover: val("photoCover"),
+          heroSlides: [val("photoCover"), val("photoBride"), val("photoGroom")],
+          groom: val("photoGroom"),
+          bride: val("photoBride"),
+          closing: val("photoCover"),
+        },
+        groomShort: val("groomShort"),
+        brideShort: val("brideShort"),
+        groomFull: val("groomFull"),
+        groomParents: val("groomParents"),
+        groomIg: val("groomIg"),
+        groomIgUrl: "https://instagram.com/" + val("groomIg").replace(/^@/, ""),
+        brideFull: val("brideFull"),
+        brideParents: val("brideParents"),
+        brideIg: val("brideIg"),
+        brideIgUrl: "https://instagram.com/" + val("brideIg").replace(/^@/, ""),
+        labels: {
+          coverEyebrow: "The Wedding Of",
+          guestPrefix: "Kepada Yth :",
+          openButton: "Buka Undangan",
+          countdownLabel: "Menuju Hari Bahagia :",
+          introGreeting: "Assalamu’alaikum Warahmatullahi Wabarakatuh",
+          introText: "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.",
+          galleryQuote: "“Loved you yesterday, love you still, always have, always will.”",
+          giftIntro: "Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika ingin mengirimkan tanda kasih, dapat melalui:",
+          closingTitle: "Terimakasih",
+          closingSubtitle: "Kami Yang Berbahagia",
+          closingFamily: "Kedua Mempelai & Keluarga Besar",
+          brandCredit: "Undangan Digital Eksklusif",
+        },
+        eventDateISO: val("eventDateISO"),
+        eventDayName: val("eventDayName"),
+        eventDayNumber: val("eventDayNumber"),
+        eventMonthYear: val("eventMonthYear"),
+        akad: {
+          titlePrefix: "AKAD",
+          titleScript: "Nikah",
+          time: val("akadTime"),
+          venue: val("akadVenue"),
+          address: val("akadAddress"),
+          mapUrl: val("akadMapUrl"),
+        },
+        resepsi: {
+          titlePrefix: "Resepsi",
+          titleScript: "Nikah",
+          time: val("resepsiTime"),
+          venue: val("resepsiVenue"),
+          address: val("resepsiAddress"),
+          mapUrl: val("resepsiMapUrl"),
+        },
+        gallery: [
+          { src: val("photoCover"), caption: "Momen Prewedding" },
+          { src: val("photoGroom"), caption: val("groomFull") },
+          { src: val("photoBride"), caption: val("brideFull") },
+          { src: val("photoCover"), caption: "Menuju Hari Bahagia" },
+        ],
+        youtubeEmbedUrl: yt,
+        gifts: [
+          { type: "bank", bank: val("bank1"), accountNumber: val("rek1"), accountName: val("an1") },
+          { type: "bank", bank: val("bank2"), accountNumber: val("rek2"), accountName: val("an2") },
+          { type: "address", title: "Kirim Kado Fisik", address: val("giftAddress"), recipient: `A.n ${val("groomShort")} & ${val("brideShort")}` },
+        ],
+        whatsappNumber: val("whatsappNumber"),
+        sendRsvpToWhatsApp: true,
+        initialWishes: [
+          { name: "Keluarga & Sahabat", status: "Hadir", message: `Selamat menempuh hidup baru ${val("groomShort")} & ${val("brideShort")}!`, time: "Baru saja" },
+        ],
+        footerWhatsappUrl: "https://wa.me/" + val("whatsappNumber"),
+        footerInstagramUrl: "https://instagram.com/",
+      };
+      return "window.INVITATION_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n";
+    }
+
+    document.getElementById("gen-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const blob = new Blob([buildConfigText()], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "config.js";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildConfigText());
+        alert("Kode config.js berhasil disalin!");
+      } catch {
+        alert("Gagal menyalin otomatis. Silakan klik Download config.js.");
+      }
+    });
+  </script>
+</body>
+</html>

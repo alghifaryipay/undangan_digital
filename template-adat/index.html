@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Adat Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="cover" class="cover">
+    <div class="cover-frame">
+      <svg class="gunungan" viewBox="0 0 60 72" width="44" height="52" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M30 4 L52 40 L44 66 L16 66 L8 40 Z"/>
+        <path d="M30 14 L42 38 L36 58 L24 58 L18 38 Z"/>
+        <line x1="30" y1="4" x2="30" y2="66"/>
+      </svg>
+      <p class="eyebrow">Pawiwahan / The Wedding Of</p>
+      <h1 id="cover-names" class="script cover-names"></h1>
+      <p id="cover-date" class="cover-date"></p>
+      <div class="guest-box">
+        <small>Katur Dhumateng / Kepada Yth:</small>
+        <strong id="guest-name">Tamu Undangan</strong>
+      </div>
+      <button id="open-btn" class="btn-gold" type="button">Buka Undangan</button>
+    </div>
+  </div>
+
+  <main id="main" class="hidden">
+    <section class="hero">
+      <div id="hero-bg" class="hero-bg"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Save The Date</p>
+        <h2 id="hero-names" class="script hero-names"></h2>
+        <p id="hero-date" style="color:var(--muted);"></p>
+        <div class="cd-grid">
+          <div class="cd-item"><span id="cd-d">00</span><small>Hari</small></div>
+          <div class="cd-item"><span id="cd-h">00</span><small>Jam</small></div>
+          <div class="cd-item"><span id="cd-m">00</span><small>Menit</small></div>
+          <div class="cd-item"><span id="cd-s">00</span><small>Detik</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap"><p id="quote" class="quote"></p></div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">Mempelai Berbahagia</h2>
+        <div class="grid-2">
+          <article class="gold-card">
+            <img id="groom-img" class="portrait" alt="Mempelai Pria" />
+            <h3 id="groom-full"></h3>
+            <p id="groom-parents"></p>
+            <small id="groom-ig" style="color:var(--gold);"></small>
+          </article>
+          <article class="gold-card">
+            <img id="bride-img" class="portrait" alt="Mempelai Wanita" />
+            <h3 id="bride-full"></h3>
+            <p id="bride-parents"></p>
+            <small id="bride-ig" style="color:var(--gold);"></small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">Rangkaian Acara</h2>
+        <div class="grid-2">
+          <article class="gold-card">
+            <h3>Akad Nikah</h3>
+            <p id="akad-date"></p>
+            <p id="akad-time" style="color:var(--gold);font-weight:600;"></p>
+            <p><strong id="akad-venue"></strong></p>
+            <p id="akad-addr"></p>
+            <a id="akad-map" class="btn-gold" style="margin-top:10px;" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          </article>
+          <article class="gold-card">
+            <h3>Resepsi Pernikahan</h3>
+            <p id="resepsi-date"></p>
+            <p id="resepsi-time" style="color:var(--gold);font-weight:600;"></p>
+            <p><strong id="resepsi-venue"></strong></p>
+            <p id="resepsi-addr"></p>
+            <a id="resepsi-map" class="btn-gold" style="margin-top:10px;" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">Galeri Kenangan</h2>
+        <div id="gal-grid" class="gal-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">Tanda Kasih</h2>
+        <div id="gift-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">RSVP &amp; Doa Restu</h2>
+        <form id="rsvp-form" class="rsvp-form">
+          <input id="r-name" type="text" required placeholder="Nama Lengkap" />
+          <select id="r-status">
+            <option value="Hadir">InsyaAllah Hadir</option>
+            <option value="Masih Ragu">Masih Ragu</option>
+            <option value="Tidak Hadir">Tidak Dapat Hadir</option>
+          </select>
+          <textarea id="r-msg" rows="3" required placeholder="Tulis doa restu..."></textarea>
+          <button class="btn-gold" style="width:100%;" type="submit">Kirim Ucapan</button>
+        </form>
+        <div id="wish-list" class="wish-list"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Matur Nuwun — Terima kasih atas doa dan kehadiran Anda.</p>
+      <p id="footer-names" class="script" style="font-size:2.2rem; color:var(--gold-soft); margin-top:6px;"></p>
+    </footer>
+  </main>
+
+  <button id="music-btn" class="music-fab hidden" type="button">♫</button>
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const c = window.ADAT_CONFIG;
+      if (!c) return;
+      const pair = `${c.groomShort} & ${c.brideShort}`;
+      document.title = `Undangan Adat — ${pair}`;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const q = new URLSearchParams(location.search).get("to");
+      if (q) { set("guest-name", q); document.getElementById("r-name").value = q; }
+
+      set("cover-names", pair); set("hero-names", pair); set("footer-names", pair);
+      set("cover-date", c.eventDateDisplay); set("hero-date", c.eventDateDisplay);
+      set("quote", c.quote);
+      set("groom-full", c.groomFull); set("groom-parents", c.groomParents); set("groom-ig", c.groomIg);
+      set("bride-full", c.brideFull); set("bride-parents", c.brideParents); set("bride-ig", c.brideIg);
+      set("akad-date", c.eventDateDisplay); set("akad-time", c.akadTime); set("akad-venue", c.akadVenue); set("akad-addr", c.akadAddress);
+      set("resepsi-date", c.eventDateDisplay); set("resepsi-time", c.resepsiTime); set("resepsi-venue", c.resepsiVenue); set("resepsi-addr", c.resepsiAddress);
+      document.getElementById("akad-map").href = c.akadMapUrl;
+      document.getElementById("resepsi-map").href = c.resepsiMapUrl;
+      document.getElementById("hero-bg").style.backgroundImage = `url('${c.photos.cover}')`;
+      document.getElementById("groom-img").src = c.photos.groom;
+      document.getElementById("bride-img").src = c.photos.bride;
+
+      const gg = document.getElementById("gal-grid");
+      c.photos.gallery.forEach((s) => { const i = document.createElement("img"); i.src = s; i.alt = "Galeri"; gg.appendChild(i); });
+
+      const gfg = document.getElementById("gift-grid");
+      c.gifts.forEach((g) => {
+        const d = document.createElement("div"); d.className = "gold-card";
+        d.innerHTML = `<p style="color:var(--gold);margin-bottom:4px;">${g.bank}</p><h3>${g.rek}</h3><p>a.n. ${g.an}</p><button type="button" class="btn-gold" style="padding:8px 16px;font-size:11px;">Salin</button>`;
+        d.querySelector("button").onclick = () => navigator.clipboard?.writeText(g.rek);
+        gfg.appendChild(d);
+      });
+
+      const target = new Date(c.eventDateISO).getTime();
+      setInterval(() => {
+        const d = Math.max(0, target - Date.now());
+        set("cd-d", String(Math.floor(d / 86400000)).padStart(2, "0"));
+        set("cd-h", String(Math.floor((d / 3600000) % 24)).padStart(2, "0"));
+        set("cd-m", String(Math.floor((d / 60000) % 60)).padStart(2, "0"));
+        set("cd-s", String(Math.floor((d / 1000) % 60)).padStart(2, "0"));
+      }, 1000);
+
+      let playing = false, ctx, timer;
+      const playTone = () => {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = [220, 261.63, 329.63, 392][Math.floor(Math.random() * 4)];
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 1.3);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.35);
+      };
+      const toggleMusic = () => {
+        if (playing) { clearInterval(timer); document.getElementById("bg-audio").pause(); playing = false; }
+        else {
+          if (c.musicSrc) { const a = document.getElementById("bg-audio"); a.src = c.musicSrc; a.play().catch(()=>{}); }
+          else timer = setInterval(playTone, 650);
+          playing = true;
+        }
+      };
+      document.getElementById("music-btn").onclick = toggleMusic;
+      if (new URLSearchParams(location.search).get("preview") === "1") {
+        document.getElementById("cover").classList.add("hidden");
+        document.getElementById("main").classList.remove("hidden");
+      }
+      document.getElementById("open-btn").onclick = () => {
+        document.getElementById("cover").classList.add("out");
+        document.getElementById("main").classList.remove("hidden");
+        document.getElementById("music-btn").classList.remove("hidden");
+        setTimeout(() => document.getElementById("cover").classList.add("hidden"), 600);
+        toggleMusic();
+      };
+
+      document.getElementById("rsvp-form").onsubmit = (e) => {
+        e.preventDefault();
+        const n = document.getElementById("r-name").value.trim(), s = document.getElementById("r-status").value, m = document.getElementById("r-msg").value.trim();
+        const card = document.createElement("div"); card.className = "wish";
+        card.innerHTML = `<strong style="color:var(--gold-soft)"></strong> (${s})<p style="color:var(--muted);margin-top:4px;"></p>`;
+        card.querySelector("strong").textContent = n; card.querySelector("p").textContent = m;
+        document.getElementById("wish-list").prepend(card);
+        window.open(`https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(`Halo ${pair}, saya ${n} (${s}): ${m}`)}`, "_blank");
+        e.target.reset();
+      };
+    })();
+  </script>
+</body>
+</html>

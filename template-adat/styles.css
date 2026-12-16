@@ -1,0 +1,71 @@
+:root {
+  --bg: #14100d;
+  --surface: #1e1813;
+  --gold: #cfa85a;
+  --gold-soft: #ebd4a6;
+  --text: #f5efe6;
+  --muted: #b7aa97;
+  --line: rgba(207, 168, 90, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: var(--bg);
+  /* Subtle SVG Batik Kawung geometric pattern */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23cfa85a' stroke-opacity='0.08' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='14'/%3E%3Ccircle cx='0' cy='0' r='14'/%3E%3Ccircle cx='60' cy='0' r='14'/%3E%3Ccircle cx='0' cy='60' r='14'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--text); line-height: 1.65;
+}
+.hidden { display: none !important; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+.serif { font-family: "Cormorant Garamond", Georgia, serif; }
+.script { font-family: "Great Vibes", cursive; font-weight: 400; }
+
+/* Cover Royal Gate */
+.cover { position: fixed; inset: 0; z-index: 100; background: radial-gradient(circle at center, #281f17 0%, #0f0c09 100%); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; transition: opacity .6s ease; }
+.cover.out { opacity: 0; pointer-events: none; }
+.cover-frame {
+  max-width: 420px; width: 100%;
+  border: 2px solid var(--gold); outline: 1px solid var(--line); outline-offset: -10px;
+  border-radius: 180px 180px 8px 8px;
+  background: var(--surface); padding: 48px 26px 34px; text-align: center;
+}
+.gunungan { color: var(--gold); margin-bottom: 8px; }
+.eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.cover-names { font-size: 3rem; color: var(--gold-soft); margin: 8px 0 4px; line-height: 1.1; }
+.cover-date { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+.guest-box { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px; margin-bottom: 22px; }
+.guest-box small { display: block; font-size: 11px; color: var(--muted); }
+.guest-box strong { font-size: 16px; color: var(--gold-soft); }
+.btn-gold { display: inline-block; background: linear-gradient(135deg, #d7b267, #a88237); color: #16120f; border: none; padding: 12px 26px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Hero */
+.hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .24; }
+.hero-inner { position: relative; z-index: 2; max-width: 560px; }
+.hero-names { font-size: clamp(3.2rem, 8vw, 4.8rem); color: var(--gold-soft); margin: 8px 0; }
+.cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; }
+.cd-item { border: 1px solid var(--line); background: rgba(30, 24, 19, 0.9); padding: 14px 8px; }
+.cd-item span { display: block; font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; color: var(--gold-soft); line-height: 1; }
+.cd-item small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+.section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.sec-title { font-family: "Cormorant Garamond", serif; font-size: 2.1rem; color: var(--gold-soft); text-align: center; margin-bottom: 28px; }
+.quote { max-width: 600px; margin: 0 auto; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-style: italic; color: var(--gold-soft); }
+
+/* Single-Column Centered Royal Medallions */
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; max-width: 540px; margin: 0 auto; }
+.gold-card { background: var(--surface); border: 1px solid var(--line); outline: 1px solid rgba(207,168,90,0.15); outline-offset: -8px; padding: 32px 24px; text-align: center; }
+.portrait { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); padding: 4px; background: var(--bg); margin: 0 auto 14px; display: block; }
+.gold-card h3 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; color: var(--gold-soft); margin-bottom: 6px; }
+.gold-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+
+.gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gal-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border: 1px solid var(--line); display: block; }
+
+.rsvp-form { max-width: 540px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); padding: 24px; }
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; padding: 11px 12px; margin-bottom: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line); font-family: inherit; font-size: 14px; }
+.wish-list { max-width: 540px; margin: 16px auto 0; display: grid; gap: 10px; }
+.wish { background: var(--surface); border: 1px solid var(--line); padding: 14px; font-size: 13.5px; }
+.music-fab { position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: #16120f; border: none; font-weight: 700; cursor: pointer; z-index: 60; }
+.footer { text-align: center; padding: 42px 20px 72px; color: var(--muted); font-size: 13px; }
+@media (max-width: 660px) { .gal-grid { grid-template-columns: 1fr; } }

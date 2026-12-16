@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link-in-Bio &amp; Katalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="cream">
+  <main class="page">
+    <header class="profile">
+      <div id="avatar" class="avatar"></div>
+      <div class="name-row">
+        <h1 id="profile-name"></h1>
+        <span id="verified-badge" class="verified" title="Terverifikasi" aria-label="Terverifikasi">✓</span>
+      </div>
+      <p id="profile-handle" class="handle"></p>
+      <p id="profile-bio" class="bio"></p>
+      <div id="social-row" class="socials"></div>
+    </header>
+
+    <section class="block" aria-label="Tautan Utama">
+      <div id="links-list" class="links-list"></div>
+    </section>
+
+    <section class="block" aria-label="Mini Katalog Produk">
+      <h2 class="block-title">Katalog Produk</h2>
+      <div id="products-list" class="products-list"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="theme-switcher" aria-label="Pilih tema tampilan">
+        <span>Preview Tema:</span>
+        <button type="button" data-set-theme="cream">Cream</button>
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="matcha">Matcha</button>
+      </div>
+      <p id="footer-text"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
